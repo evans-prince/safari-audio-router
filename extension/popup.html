@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="popup.css">
+  <title>Audio Router</title>
+</head>
+<body>
+  <header>
+    <h1>Audio Router</h1>
+  </header>
+
+  <section id="current" class="card">
+    <div class="tab-title" id="cur-title">Current tab</div>
+    <label class="field">
+      <span>Output</span>
+      <select id="cur-device"></select>
+    </label>
+    <label class="field">
+      <span>Volume</span>
+      <input type="range" id="cur-gain" min="0" max="100" step="1">
+      <output id="cur-gain-val">100%</output>
+    </label>
+    <div class="controls" id="cur-controls">
+      <button type="button" class="ctl" data-action="back" title="Back 10 seconds">⏪</button>
+      <button type="button" class="ctl" data-action="toggle" title="Pause / resume">⏯</button>
+      <button type="button" class="ctl" data-action="fwd" title="Forward 10 seconds">⏩</button>
+      <button type="button" class="ctl" data-action="mute" title="Mute / unmute this tab">🔈</button>
+    </div>
+    <p class="status" id="cur-status"></p>
+    <button id="grant" type="button" hidden>Allow device access on this site</button>
+    <p class="hint" id="grant-hint" hidden>
+      Safari only reveals output devices after microphone permission.
+      Nothing is recorded: the mic is closed straight away.
+      To stop repeat prompts, set this site to “Allow” in
+      Safari ▸ Settings ▸ Websites ▸ Microphone.
+    </p>
+  </section>
+
+  <section id="all">
+    <h2>All tabs</h2>
+    <ul id="tab-list"></ul>
+    <p class="hint">Tabs in other Safari profiles are listed in that profile's own Audio Router popup.</p>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>
